@@ -79,6 +79,25 @@ During preparation three words are enough: **next** for another round, **standin
 | `examples/ccar-p.exam.json` | a filled-in blueprint to copy from |
 | `package.json`, `LICENSE` | Playwright dependency, MIT license |
 
+## Reference: Claude certification exam guides
+
+Checked on 3 December 2026. All eight open without a login. The version line is the one printed in each guide.
+Guides change without notice, so start from the [certification overview](https://anthropic-partners.skilljar.com/page/partner-certifications) and take these links as a snapshot.
+
+| Certification | Code | Version in the guide | Guide |
+|---|---|---|---|
+| Associate – Foundations | CCAO-F | 1.1, November 2026 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf) |
+| Associate – Foundations | CCAO-F | 1.1, effective 7 December 2026 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| Developer – Foundations | CCDV-F | 1.1, November 2026 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf) |
+| Developer – Foundations | CCDV-F | 1.1, effective 7 December 2026 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| Developer – Professional | CCDV-P | 1.0, November 2026 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) |
+| Architect – Foundations | CCAR-F | 1.1, November 2026 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) |
+| Architect – Professional | CCAR-P | 1.1, November 2026 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf) |
+| Architect – Professional | CCAR-P | 1.1, effective 7 December 2026 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
+
+Three exams have two guides. The November guide applies to sittings up to 6 December 2026, the updated one from 7 December.
+The example blueprint in `examples/ccar-p.exam.json` follows the updated Architect – Professional guide.
+
 CertSafari is an independent practice site. This project is not affiliated with it, with Anthropic or with any exam body.
 
 ## License
