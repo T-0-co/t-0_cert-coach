@@ -1,0 +1,27 @@
+{
+  "name": "Claude Certified Architect – Professional",
+  "code": "CCAR-P",
+  "guide_url": "https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification",
+  "guide_version": "1.1, effective December 7, 2026",
+  "exam_date": "2026-12-18",
+  "exam_language": "en",
+  "items": 70,
+  "scored_items": 60,
+  "minutes": 120,
+  "formats": ["scenario-based multiple choice", "multiple response"],
+  "scale": { "min": 100, "max": 1000, "cut": 720 },
+  "domains": [
+    { "id": 1, "name": "Solution Design and Architecture", "weight": 18 },
+    { "id": 2, "name": "Claude Models, Prompting, and Context Engineering", "weight": 13 },
+    { "id": 3, "name": "Integration", "weight": 21 },
+    { "id": 4, "name": "Evaluation, Testing, and Optimization", "weight": 17 },
+    { "id": 5, "name": "Governance, Safety, and Risk Management", "weight": 16 },
+    { "id": 6, "name": "Stakeholder Communication and Lifecycle Management", "weight": 7 },
+    { "id": 7, "name": "Developer Productivity and Operational Enablement", "weight": 8 }
+  ],
+  "platform": {
+    "name": "certsafari",
+    "vendor": "anthropic",
+    "slug": "claude-architect-professional-after-december-7"
+  }
+}

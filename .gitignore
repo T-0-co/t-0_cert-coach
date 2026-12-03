@@ -1,0 +1,4 @@
+# Per-user working state: exam config, synced answers, backlog. Never commit.
+.cert-coach/
+node_modules/
+.env
