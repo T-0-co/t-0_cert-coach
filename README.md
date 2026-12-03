@@ -32,7 +32,7 @@ your weakest topics, questions you missed twice, and every missed question with 
 
 ## Use it
 
-You need an agent that loads skills, such as Claude Code. Node.js and Playwright are needed only for the sync.
+You need an agent that loads skills, such as Claude Code. The scripts need Node.js 18 or newer, the sync also Playwright.
 
 ```bash
 git clone https://github.com/T-0-co/t-0_cert-coach.git
@@ -45,7 +45,7 @@ For the sync, install Playwright once in the skill folder:
 cd t-0_cert-coach && npm install && npx playwright install chromium
 ```
 
-Then tell your agent which exam you are preparing for and when you sit it. It asks for the exam guide and takes it from there.
+Then tell your agent which exam you are preparing for and when you sit it. It asks for the exam guide, writes the blueprint to `.cert-coach/exam.json` in your working directory and takes it from there.
 
 For the sync, set your profile id once in your shell, not in the chat:
 
@@ -64,7 +64,7 @@ During preparation three words are enough: **next** for another round, **standin
 ## Good to know
 
 - **Your profile id works like a password.** Anyone who has it can open your profile. Keep it out of chats, tickets and repositories. The scripts read it from the environment and never write it down.
-- **The sync is unofficial.** CertSafari has no public interface for this. The script opens the site in a browser the way you would and can break when the site changes. The skill then works from results you paste.
+- **The sync is unofficial.** CertSafari has no public interface for this. The script opens the site in a headless browser with your profile id and reads the data the page itself loads. It can break when the site changes; the skill then works from results you paste. Automated access may not be what the site intends: check its terms and use the sync at your own risk.
 - **Synced data stays on your machine,** in `.cert-coach/` in your working directory. The sync puts a `.gitignore` into that folder. It contains CertSafari's questions and explanations. Do not publish it.
 - **Explanations from a practice platform are not official.** The skill marks them as unchecked.
 - **Small numbers mislead.** Three answers on a topic are a hint. The report shows the count next to each accuracy figure.
@@ -77,6 +77,7 @@ During preparation three words are enough: **next** for another round, **standin
 | `scripts/sync-certsafari.js` | reads your own CertSafari profile into `.cert-coach/state.json` |
 | `scripts/report.js` | turns that into the standing and the list of missed questions |
 | `examples/ccar-p.exam.json` | a filled-in blueprint to copy from |
+| `package.json`, `LICENSE` | Playwright dependency, MIT license |
 
 CertSafari is an independent practice site. This project is not affiliated with it, with Anthropic or with any exam body.
 

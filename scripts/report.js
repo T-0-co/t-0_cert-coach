@@ -12,7 +12,7 @@ const path = require('path');
 
 const args = process.argv.slice(2);
 const dir = args.includes('--dir') ? args[args.indexOf('--dir') + 1] : '.cert-coach';
-if (!dir) { console.error('report: --dir needs a path.'); process.exit(1); }
+if (!dir || dir.startsWith('--')) { console.error('report: --dir needs a path.'); process.exit(1); }
 const read = (name, required = true) => {
   const p = path.join(dir, name);
   if (!fs.existsSync(p)) {
@@ -33,15 +33,17 @@ const table = (head, rows) => [
   ...rows.map((r) => `| ${r.join(' | ')} |`),
 ].join('\n');
 
-// Map a platform domain label to a blueprint domain: by name first (longest name wins),
-// then by a leading number such as "3. …" or "Domain 3: …".
+// Map a platform domain label to a blueprint domain: by a leading number such as
+// "3. …" or "Domain 3: …" first, then by name (longest name wins). Names are compared
+// without punctuation and with "&" read as "and".
 const blueprint = (exam.domains || []).filter((d) => d.name && typeof d.weight === 'number');
+const norm = (t) => String(t || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const byNameLength = [...blueprint].sort((a, b) => b.name.length - a.name.length);
 const domainOf = (label) => {
-  const text = String(label || '').toLowerCase();
-  const num = /^\s*(?:domain\s*)?(\d+)/.exec(text);
-  return byNameLength.find((d) => text.includes(d.name.toLowerCase()))
-    || blueprint.find((d) => num && String(d.id) === num[1])
+  const num = /^\s*(?:domain\s*)?(\d+)/i.exec(String(label || ''));
+  const text = norm(label);
+  return blueprint.find((d) => num && String(d.id) === num[1])
+    || byNameLength.find((d) => text.includes(norm(d.name)))
     || null;
 };
 
@@ -145,7 +147,7 @@ if ((state.quizzes || []).length) {
     [...state.quizzes].sort((a, b) => (a.started_at < b.started_at ? 1 : -1)).map((q) => [
       (q.started_at || '').slice(0, 16).replace('T', ' '), q.filter || 'all domains',
       q.status === 'finished' ? 'finished' : `open at ${q.answered} of ${q.total}`,
-      q.answered ? `${cell(q.correct, q.answered)} (${pct(q.correct, q.answered)})` : '–',
+      q.answered && Number.isFinite(q.correct) ? `${cell(q.correct, q.answered)} (${pct(q.correct, q.answered)})` : '–',
     ])), '');
 }
 
@@ -155,6 +157,7 @@ if (bank.length) {
   const seen = bank.reduce((s, d) => s + (d.seen || 0), 0);
   out.push(`Question bank covered: ${cell(seen, total)} (${pct(seen, total)}).`, '');
 }
+if (state.skipped) out.push(`This sync was partial: ${state.skipped} runs, answers or notes could not be read.`, '');
 if ((state.notes || []).length) out.push(`Notes on the platform: ${state.notes.length}. They are in state.json under "notes".`, '');
 
 out.push('## How to read this', '',

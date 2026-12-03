@@ -2,6 +2,7 @@
   "name": "t-0_cert-coach",
   "version": "0.1.0",
   "license": "MIT",
+  "engines": { "node": ">=18" },
   "description": "Agent skill that coaches you through a certification exam",
   "dependencies": {
     "playwright": "^1.48.0"

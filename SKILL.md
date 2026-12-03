@@ -82,14 +82,15 @@ A topic leaves the backlog after two correct answers on different days.
 When the person uses CertSafari and has set `CERTSAFARI_PROFILE_ID`:
 
 ```bash
-# run from the person's working directory; SKILL is the folder this file sits in
+# run from the person's working directory; replace $SKILL with the absolute path of the folder this file sits in
 node "$SKILL/scripts/sync-certsafari.js"        # their own profile → .cert-coach/state.json
 node "$SKILL/scripts/report.js"                 # standing as markdown
 node "$SKILL/scripts/report.js" --missed --new  # questions missed since the last sync
 ```
 
 The sync needs Playwright: once, in the skill folder, `npm install && npx playwright install chromium`.
-The sync writes nothing if any part of the profile could not be read; try again then.
+The sync writes nothing if any part of the profile could not be read; try again then. If it keeps
+failing on the same part, `--allow-partial` writes what was read and the report says so.
 
 Without CertSafari, ask them to paste results per domain and build the same tables by hand.
 

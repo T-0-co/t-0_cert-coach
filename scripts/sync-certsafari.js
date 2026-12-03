@@ -3,7 +3,7 @@
 // the certificate page and asks for progress, quizzes, attempts and notes. It
 // never answers, starts, changes or deletes anything on the platform.
 //
-//   node <skill folder>/scripts/sync-certsafari.js [--dir .cert-coach]
+//   node <skill folder>/scripts/sync-certsafari.js [--dir .cert-coach] [--allow-partial]
 //
 // Run it from your working directory, with CERTSAFARI_PROFILE_ID set in the shell.
 //
@@ -17,7 +17,8 @@ const path = require('path');
 const args = process.argv.slice(2);
 const fail = (msg) => { console.error(`sync: ${msg}`); process.exit(1); };
 const dir = args.includes('--dir') ? args[args.indexOf('--dir') + 1] : '.cert-coach';
-if (!dir) fail('--dir needs a path.');
+if (!dir || dir.startsWith('--')) fail('--dir needs a path.');
+const allowPartial = args.includes('--allow-partial');
 
 const profileId = process.env.CERTSAFARI_PROFILE_ID;
 if (!profileId) fail('set CERTSAFARI_PROFILE_ID in your environment (CertSafari → Profile).');
@@ -67,6 +68,8 @@ const letterOf = (i) => 'ABCDEFGHIJ'[i];
     if (!res || res.status() !== 200) fail(`certificate page returned ${res ? res.status() : 'no response'}. Check vendor and slug.`);
     for (let i = 0; i < 60 && !(seen['certificate-progress'] && seen['get-quizzes']); i += 1) await page.waitForTimeout(500);
     if (!seen['certificate-progress'] || !seen['get-quizzes']) fail('the page did not load a profile. The site may have changed.');
+
+    if (seen['get-quizzes'].sent.user_id !== profileId) fail('the page did not use your profile. The site may have changed.');
 
     // The platform's own key for this certificate can differ from the URL slug.
     const certKey = seen['get-quizzes'].sent.certificate;
@@ -118,8 +121,10 @@ const letterOf = (i) => 'ABCDEFGHIJ'[i];
 
     const notes = [];
     const summary = await post('/api/study-notes/summary', { certificate: certKey });
+    if (!summary) skipped += 1;
     for (const d of (summary && summary.domains) || []) {
       const got = await post('/api/study-notes/by-domain', { certificate: certKey, domain: d.domain });
+      if (!got) skipped += 1;
       for (const n of (got && got.notes) || []) {
         notes.push({ domain: n.domain, subdomain: n.subdomain, question: n.question, note: n.body, updated_at: n.updated_at });
       }
@@ -130,10 +135,13 @@ const letterOf = (i) => 'ABCDEFGHIJ'[i];
       platform: { name: 'certsafari', vendor, slug },
       bank: (progress.domains || []).map((d) => ({ domain: d.domain, total: d.bank_total, seen: d.seen })),
       quizzes, attempts, notes,
+      ...(skipped ? { skipped } : {}),
     };
 
     // A partial read must not replace a good state.
-    if (skipped) fail(`${skipped} runs or answers could not be read. Nothing was written. Try again in a minute.`);
+    if (skipped && !allowPartial) {
+      fail(`${skipped} runs, answers or notes could not be read. Nothing was written. Try again in a minute, or pass --allow-partial to write what was read.`);
+    }
 
     fs.mkdirSync(dir, { recursive: true });
     // The state holds the platform's questions. Keep it out of whatever repository this folder sits in.
@@ -143,6 +151,9 @@ const letterOf = (i) => 'ABCDEFGHIJ'[i];
     if (fs.existsSync(statePath)) {
       // Keep the previous state only when answers were added, so "new since last sync" survives a repeat sync.
       const before = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+      if ((before.attempts || []).length && !attempts.length) {
+        fail('the profile came back empty, but the last sync had answers. Nothing was written. Check CERTSAFARI_PROFILE_ID.');
+      }
       if ((before.attempts || []).length !== attempts.length) fs.copyFileSync(statePath, path.join(dir, 'state.prev.json'));
     }
     fs.writeFileSync(statePath, JSON.stringify(state, null, 1));
