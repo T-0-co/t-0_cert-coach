@@ -1,6 +1,7 @@
 ---
 name: t-0_cert-coach
-description: Coaches a person through a certification exam, for any exam and any person. Reads the exam guide into a blueprint, builds a study plan to the exam date, runs interactive question rounds, keeps a backlog of missed topics and asks them again later, and reads the person's own practice results from CertSafari to show a weighted standing and error patterns. Use when someone prepares for a certification or says "exam prep", "study plan", "quiz me", "practice questions", "where do I stand", "backlog", "exam guide", "which exam version", "Lernplan", "Prüfungsfragen", "Stand".
+description: >-
+  Coach a person through a certification exam: a blueprint from the exam guide, a study plan to the date, question rounds, a backlog of missed topics, and the standing from CertSafari practice results. Use on 'exam prep', 'study plan', 'quiz me', 'practice questions', 'where do I stand', 'Lernplan', 'Prüfungsfragen'.
 ---
 
 # Cert coach
